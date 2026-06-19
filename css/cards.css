@@ -1,0 +1,315 @@
+/* ==========================================
+   塔罗占卜 - 卡牌 CSS/SVG 手绘风格
+   ========================================== */
+
+/* --- 卡牌基础结构 --- */
+.tarot-card {
+  width: var(--card-width);
+  height: var(--card-height);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.tarot-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-card.pickable {
+  cursor: pointer;
+}
+
+.tarot-card.pickable:hover {
+  transform: translateY(-8px);
+  filter: brightness(1.2);
+}
+
+.tarot-card.picked {
+  pointer-events: none;
+}
+
+.tarot-card.reversed-card .card-front {
+  transform: rotateY(180deg) rotateZ(180deg);
+}
+
+/* --- 牌面/牌背统一 --- */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* --- 牌背（所有牌统一） --- */
+.card-back {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 30%, #1a0a2e 60%, #2d1b4e 100%);
+  border: 2px solid #c9a96e;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 4px 15px rgba(0,0,0,0.5);
+  z-index: 2;
+}
+
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid rgba(201,169,110,0.5);
+  border-radius: 6px;
+}
+
+.card-back::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 4px;
+}
+
+.card-back-pattern {
+  position: absolute;
+  inset: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 牌背中央星月图案 */
+.card-back-pattern svg {
+  width: 70%;
+  height: 70%;
+  opacity: 0.8;
+}
+
+/* --- 牌面基础 --- */
+.card-front {
+  background: linear-gradient(180deg, #f5f0e8 0%, #e8dcc8 40%, #d4c8a8 100%);
+  border: 3px solid #c9a96e;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.15);
+  transform: rotateY(180deg);
+  z-index: 1;
+  padding: 8px;
+  color: #3d1f6e;
+}
+
+/* 大阿尔卡纳牌面 */
+.card-front.major {
+  background: linear-gradient(180deg, #faf6e8 0%, #e8d5a0 40%, #d4b878 100%);
+}
+
+.card-front.wands {
+  background: linear-gradient(180deg, #fff5f0 0%, #ffd8c0 40%, #f0b890 100%);
+}
+
+.card-front.cups {
+  background: linear-gradient(180deg, #f0f5ff 0%, #c0d8f8 40%, #a0c0e8 100%);
+}
+
+.card-front.swords {
+  background: linear-gradient(180deg, #f8f8ff 0%, #d8d8f0 40%, #c0c0e0 100%);
+}
+
+.card-front.pentacles {
+  background: linear-gradient(180deg, #f5fff0 0%, #c8e8c0 40%, #a0d0a0 100%);
+}
+
+/* --- 牌面内容 --- */
+.card-number {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #5a3a7e;
+  font-family: var(--font-main);
+}
+
+.card-symbol-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.card-symbol-area svg {
+  width: 65%;
+  height: 65%;
+}
+
+.card-name-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #5a3a7e;
+  text-align: center;
+  font-family: var(--font-main);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+}
+
+/* --- 正逆位标识 --- */
+.card-orientation-marker {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.reversed-card .card-orientation-marker {
+  color: #c0392b;
+}
+
+/* --- 逆位旋转效果 --- */
+.tarot-card.reversed-card .card-front {
+  /* 逆位卡牌上下颠倒 */
+}
+
+.tarot-card.reversed {
+  transform: rotateY(180deg) rotateZ(180deg);
+}
+
+/* --- 可选取的牌（洗牌后等待抽取） --- */
+.draw-cards-row .tarot-card {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+}
+
+.draw-cards-row .tarot-card.picked {
+  transform: translateY(0) scale(0.95);
+  opacity: 0.6;
+  filter: brightness(1.3) drop-shadow(0 0 10px rgba(201,169,110,0.6));
+  transition: all 0.5s ease-out;
+}
+
+/* --- 凯尔特十字布局中的特殊位置 --- */
+.spread-layout.celtic-cross {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 450px;
+  margin: 0 auto;
+}
+
+.spread-layout.celtic-cross .tarot-card {
+  position: absolute;
+}
+
+/* 中间交叉 */
+.celtic-cross .pos-0 { top: 130px; left: 220px; }  /* 现状 */
+.celtic-cross .pos-1 { top: 130px; left: 260px; }  /* 阻碍（横向） */
+.celtic-cross .pos-2 { top: 200px; left: 220px; }  /* 基础 */
+.celtic-cross .pos-3 { top: 130px; left: 100px; }  /* 过去 */
+.celtic-cross .pos-4 { top: 60px; left: 220px; }   /* 目标 */
+.celtic-cross .pos-5 { top: 130px; left: 370px; }  /* 未来 */
+/* 右侧竖列 */
+.celtic-cross .pos-6 { top: 60px; left: 490px; }   /* 自我 */
+.celtic-cross .pos-7 { top: 140px; left: 490px; }  /* 环境 */
+.celtic-cross .pos-8 { top: 220px; left: 490px; }  /* 希望 */
+.celtic-cross .pos-9 { top: 300px; left: 490px; }  /* 结果 */
+
+/* --- 五角形布局（爱情/事业牌阵） --- */
+.spread-layout.pentagon,
+.spread-layout.star-shape {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.spread-layout.pentagon .tarot-card,
+.spread-layout.star-shape .tarot-card {
+  position: absolute;
+}
+
+.pentagon .pos-0 { top: 90px; left: 170px; }   /* 中央偏上 */
+.pentagon .pos-1 { top: 220px; left: 310px; }  /* 右下 */
+.pentagon .pos-2 { top: 30px; left: 310px; }   /* 右上 */
+.pentagon .pos-3 { top: 30px; left: 30px; }    /* 左上 */
+.pentagon .pos-4 { top: 220px; left: 30px; }   /* 左下 */
+
+/* 星形 */
+.star-shape .pos-0 { top: 30px; left: 190px; }
+.star-shape .pos-1 { top: 130px; left: 50px; }
+.star-shape .pos-2 { top: 130px; left: 330px; }
+.star-shape .pos-3 { top: 260px; left: 50px; }
+.star-shape .pos-4 { top: 260px; left: 330px; }
+
+/* --- 单张牌居中 --- */
+.spread-layout.single {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+/* --- 线性三张牌 --- */
+.spread-layout.linear {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  min-height: 300px;
+  flex-wrap: wrap;
+}
+
+/* --- 卡牌位置标签 --- */
+.card-position-label {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--gold);
+  white-space: nowrap;
+  font-family: var(--font-main);
+  text-shadow: 0 0 8px rgba(201,169,110,0.5);
+  pointer-events: none;
+}
+
+/* --- 结果页卡牌（已翻开的牌） --- */
+.tarot-card.result-card {
+  cursor: default;
+  pointer-events: auto;
+}
+
+.tarot-card.result-card .card-front {
+  transform: none;
+}
+
+.tarot-card.result-card.reversed-card .card-front {
+  transform: rotateZ(180deg);
+}
+
+/* --- 牌面 SVG 符号的颜色变量 --- */
+.card-front.major .card-symbol-area svg {
+  --symbol-color: #5a3a7e;
+  --symbol-accent: #c9a96e;
+}
+
+.card-front.wands .card-symbol-area svg {
+  --symbol-color: #c0392b;
+  --symbol-accent: #e74c3c;
+}
+
+.card-front.cups .card-symbol-area svg {
+  --symbol-color: #2980b9;
+  --symbol-accent: #3498db;
+}
+
+.card-front.swords .card-symbol-area svg {
+  --symbol-color: #7d3c98;
+  --symbol-accent: #9b59b6;
+}
+
+.card-front.pentacles .card-symbol-area svg {
+  --symbol-color: #1e8449;
+  --symbol-accent: #27ae60;
+}

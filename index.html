@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔮 神秘塔罗 - 命运指引</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- 星空背景 -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- 音频控制 -->
+  <div class="audio-controls" id="audio-controls">
+    <button class="audio-btn" id="bgm-toggle" title="背景音乐">
+      <span class="icon">🎵</span>
+    </button>
+    <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="30" title="音量">
+  </div>
+
+  <!-- 设置按钮 -->
+  <button class="settings-btn" id="settings-btn" title="设置">⚙️</button>
+
+  <!-- ==================== 第1页：首页 ==================== -->
+  <section id="page-home" class="page active">
+    <div class="home-content">
+      <div class="moon-phase" id="moon-phase">🌕</div>
+      <h1 class="main-title">
+        <span class="title-mystic">神秘塔罗</span>
+        <span class="title-subtitle">TAROT DIVINATION</span>
+      </h1>
+      <p class="home-desc">命运之轮已经转动，宇宙正等待与你对话</p>
+      <button class="btn-primary btn-glowing" id="btn-start">
+        <span>开始占卜</span>
+        <span class="btn-sparkle">✨</span>
+      </button>
+      <div class="home-links">
+        <button class="btn-text" id="btn-history-home">📜 查看占卜历史</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 第2页：牌阵选择 ==================== -->
+  <section id="page-spread-select" class="page">
+    <h2 class="page-title">选择你的牌阵</h2>
+    <p class="page-subtitle">不同的牌阵揭示不同维度的答案</p>
+    <div class="spread-grid" id="spread-grid">
+      <!-- JS 动态渲染 -->
+    </div>
+    <button class="btn-text" id="btn-back-home">← 返回首页</button>
+  </section>
+
+  <!-- ==================== 第3页：洗牌抽牌 ==================== -->
+  <section id="page-shuffle" class="page">
+    <div class="shuffle-header">
+      <h2 class="page-title" id="shuffle-title">在心中默念你的问题</h2>
+      <p class="page-subtitle" id="shuffle-spread-name"></p>
+    </div>
+
+    <!-- 洗牌区域 -->
+    <div class="shuffle-area" id="shuffle-area">
+      <div class="card-stack" id="card-stack">
+        <!-- 牌堆动画 -->
+      </div>
+    </div>
+
+    <!-- 抽牌区域 -->
+    <div class="draw-area" id="draw-area" style="display:none;">
+      <p class="draw-hint">点击一张牌来揭开命运的答案</p>
+      <div class="draw-cards-row" id="draw-cards-row">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="shuffle-actions">
+      <button class="btn-primary" id="btn-shuffle">🔀 开始洗牌</button>
+      <button class="btn-primary" id="btn-draw" style="display:none;">🃏 开始抽牌</button>
+      <button class="btn-primary btn-glowing" id="btn-reveal-all" style="display:none;">🔮 揭晓命运</button>
+    </div>
+
+    <button class="btn-text" id="btn-back-spread">← 重新选择牌阵</button>
+  </section>
+
+  <!-- ==================== 第4页：解读结果 ==================== -->
+  <section id="page-reading" class="page">
+    <h2 class="page-title">🔮 命运解读</h2>
+    <p class="page-subtitle" id="reading-spread-name"></p>
+
+    <!-- 牌阵展示区 -->
+    <div class="reading-layout" id="reading-layout">
+      <!-- JS 动态渲染 -->
+    </div>
+
+    <!-- 解读内容 -->
+    <div class="reading-content">
+      <div class="reading-tabs">
+        <button class="tab-btn active" data-tab="summary">📋 综合解读</button>
+        <button class="tab-btn" data-tab="cards">🃏 每张牌详解</button>
+        <button class="tab-btn" data-tab="ai" id="tab-ai">🤖 AI深度解读</button>
+      </div>
+
+      <div class="tab-content active" id="tab-summary">
+        <div class="reading-summary" id="reading-summary"></div>
+      </div>
+
+      <div class="tab-content" id="tab-cards">
+        <div class="card-details-list" id="card-details-list"></div>
+      </div>
+
+      <div class="tab-content" id="tab-ai">
+        <div class="ai-setup" id="ai-setup">
+          <p>使用 Claude AI 获取个性化的深度解读</p>
+          <div class="api-key-input">
+            <input type="password" id="api-key-input" placeholder="输入你的 Anthropic API Key">
+            <button class="btn-small" id="btn-save-key">保存</button>
+          </div>
+          <p class="api-hint">API Key 仅保存在你的浏览器本地存储中，不会被上传到任何服务器</p>
+        </div>
+        <div class="ai-result" id="ai-result" style="display:none;">
+          <button class="btn-primary" id="btn-generate-ai">🤖 生成 AI 深度解读</button>
+          <div class="ai-stream" id="ai-stream"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reading-actions">
+      <button class="btn-primary" id="btn-new-reading">🔄 重新占卜</button>
+      <button class="btn-secondary" id="btn-save-reading">💾 保存结果</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第5页：历史记录 ==================== -->
+  <section id="page-history" class="page">
+    <h2 class="page-title">📜 占卜历史</h2>
+    <p class="page-subtitle">回顾你的命运之旅</p>
+    <div class="history-list" id="history-list">
+      <!-- JS 动态渲染 -->
+    </div>
+    <div class="history-empty" id="history-empty" style="display:none;">
+      <p>🌙 还没有占卜记录</p>
+      <p>开始你的第一次塔罗占卜吧</p>
+    </div>
+    <button class="btn-primary" id="btn-new-from-history">🔮 开始新的占卜</button>
+  </section>
+
+  <!-- ==================== 设置面板 ==================== -->
+  <div class="settings-panel" id="settings-panel" style="display:none;">
+    <h3>⚙️ 设置</h3>
+    <div class="setting-item">
+      <label>AI API Key</label>
+      <input type="password" id="settings-api-key" placeholder="sk-ant-...">
+      <button class="btn-small" id="btn-save-settings-key">保存</button>
+    </div>
+    <button class="btn-text" id="btn-close-settings">关闭</button>
+  </div>
+
+  <!-- 加载顺序：数据 → 模块 → 入口 -->
+  <script src="js/data.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/spreads.js"></script>
+  <script src="js/reading.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
