@@ -1,0 +1,293 @@
+/* ==========================================
+   塔罗占卜 - 动画系统
+   CSS 3D 翻牌 + GSAP 高级动效
+   ========================================== */
+
+/* --- 洗牌动画（GSAP 驱动） --- */
+.card-stack.shuffling .stack-card {
+  animation: none; /* GSAP 接管 */
+}
+
+/* 洗牌粒子效果 */
+.shuffle-particles {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.shuffle-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* --- 牌面翻开发光效果 --- */
+.tarot-card.revealing .card-front {
+  animation: revealGlow 1.5s ease-out;
+}
+
+@keyframes revealGlow {
+  0% { box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 0 0 rgba(201,169,110,0); }
+  40% { box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 0 60px rgba(201,169,110,0.8), 0 0 120px rgba(155,89,182,0.5); }
+  100% { box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 0 15px rgba(201,169,110,0.2); }
+}
+
+/* --- 卡牌悬浮效果 --- */
+.tarot-card.floating {
+  animation: cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* --- 星光闪烁 --- */
+.sparkle-dot {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sparkle-dot::before {
+  content: '✦';
+  font-size: 0.5rem;
+  color: var(--gold);
+  animation: sparkleFade 1.5s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes sparkleFade {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  30% { opacity: 1; transform: scale(1.5) rotate(90deg); }
+  100% { opacity: 0; transform: scale(2) rotate(180deg); }
+}
+
+/* --- 页面切换动画 --- */
+.page.entering {
+  animation: pageEnter 0.8s ease-out;
+}
+
+.page.leaving {
+  animation: pageLeave 0.5s ease-in forwards;
+}
+
+@keyframes pageEnter {
+  0% { opacity: 0; transform: translateY(30px); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes pageLeave {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+}
+
+/* --- 洗牌阶段卡牌堆叠效果 --- */
+.card-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-stack .stack-card:nth-child(1) { transform: translate(0, 0) rotate(0deg); }
+.card-stack .stack-card:nth-child(2) { transform: translate(3px, -2px) rotate(2deg); }
+.card-stack .stack-card:nth-child(3) { transform: translate(-2px, 3px) rotate(-3deg); }
+.card-stack .stack-card:nth-child(4) { transform: translate(1px, -4px) rotate(1.5deg); }
+.card-stack .stack-card:nth-child(5) { transform: translate(-3px, 1px) rotate(-1deg); }
+
+/* --- 卡牌选择高亮 --- */
+.tarot-card.highlight-choice {
+  animation: highlightPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes highlightPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(201,169,110,0.4); }
+  50% { box-shadow: 0 0 35px rgba(201,169,110,0.8), 0 0 60px rgba(155,89,182,0.4); }
+}
+
+/* --- 命运之轮旋转（结果页装饰） --- */
+.wheel-spinner {
+  animation: wheelSpin 20s linear infinite;
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- 魔术粉尘（洗牌时的粒子） --- */
+.magic-dust {
+  position: absolute;
+  pointer-events: none;
+}
+
+.magic-dust .dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* --- 按钮涟漪效果 --- */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.3);
+  transform: scale(0);
+  animation: ripple 0.8s ease-out forwards;
+}
+
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* --- 卡牌散开动画（抽牌前） --- */
+.card-spread-anim {
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- 渐变光线扫过 --- */
+.light-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.light-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(201,169,110,0.15) 45%,
+    rgba(201,169,110,0.3) 50%,
+    rgba(201,169,110,0.15) 55%,
+    transparent 60%
+  );
+  animation: lightSweep 3s ease-in-out infinite;
+}
+
+@keyframes lightSweep {
+  0% { transform: translateX(-100%) translateY(-100%); }
+  100% { transform: translateX(100%) translateY(100%); }
+}
+
+/* --- 成功保存反馈 --- */
+.save-success {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: var(--bg-purple);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px 28px;
+  color: var(--gold);
+  font-family: var(--font-main);
+  z-index: 300;
+  pointer-events: none;
+}
+
+.save-success.show {
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             fadeOut 0.4s 1.5s ease forwards;
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --- 牌阵卡片入场动画 --- */
+.spread-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.spread-card.animated {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 洗牌提示文字 --- */
+.shuffle-prompt {
+  animation: promptGlow 2s ease-in-out infinite;
+  text-align: center;
+  color: var(--gold);
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  margin-top: 15px;
+}
+
+@keyframes promptGlow {
+  0%, 100% { text-shadow: 0 0 5px rgba(201,169,110,0.3); }
+  50% { text-shadow: 0 0 20px rgba(201,169,110,0.8), 0 0 40px rgba(155,89,182,0.4); }
+}
+
+/* --- 凯尔特十字交叉牌横放 --- */
+.tarot-card.horizontal {
+  transform: rotate(90deg);
+}
+
+.tarot-card.horizontal.flipped {
+  transform: rotate(90deg) rotateY(180deg);
+}
+
+/* --- 抽牌计数指示器 --- */
+.draw-counter {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.draw-counter span {
+  color: var(--gold);
+  font-weight: bold;
+  font-family: var(--font-main);
+}
+
+/* --- 背景星云渐变 --- */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(155,89,182,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(41,128,185,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(201,169,110,0.04) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+  animation: nebulaDrift 30s linear infinite;
+}
+
+@keyframes nebulaDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(30px, -20px); }
+}
